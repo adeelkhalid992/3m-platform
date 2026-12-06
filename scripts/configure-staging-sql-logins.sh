@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Configure SQL logins (*_staging) and sync each product .env SQL_CONNECTION.
+# Configure SQL logins (*_app) on *_Staging databases; sync each product .env SQL_CONNECTION.
 #
 # Prerequisites:
 #   1. sa password in shared/.env matches SQL (reset with mssql-conf set-sa-password if not).
@@ -19,7 +19,7 @@ APPS_ROOT="${APPS_ROOT:-/opt/apps}"
 INFRA_DIR="${INFRA_DIR:-$APPS_ROOT/infrastructure}"
 UPDATE_ENV="${UPDATE_ENV:-true}"
 
-: "${STAGING_DB_PASSWORD:?Set STAGING_DB_PASSWORD to the password for medtax_staging, martflow_staging, medcounter_staging}"
+: "${STAGING_DB_PASSWORD:?Set STAGING_DB_PASSWORD to the password for medtax_app, martflow_app, medcounter_app}"
 
 read_sa_password() {
   local sa_env="$INFRA_DIR/shared/.env" line val
@@ -110,19 +110,19 @@ if ! sqlcmd_sa "$SA_PASSWORD" -Q "SELECT 1" -h -1 >/dev/null 2>&1; then
 fi
 echo "sa OK"
 
-echo "Configuring medtax_staging..."
-configure_login "$SA_PASSWORD" "medtax_staging" "medtax_app" "MedTax_Staging" "$APP_PW_SQL"
+echo "Configuring medtax_app -> MedTax_Staging..."
+configure_login "$SA_PASSWORD" "medtax_app" "medtax_staging" "MedTax_Staging" "$APP_PW_SQL"
 
-echo "Configuring martflow_staging..."
-configure_login "$SA_PASSWORD" "martflow_staging" "martflow_app" "MartFlow_Staging" "$APP_PW_SQL"
+echo "Configuring martflow_app -> MartFlow_Staging..."
+configure_login "$SA_PASSWORD" "martflow_app" "martflow_staging" "MartFlow_Staging" "$APP_PW_SQL"
 
-echo "Configuring medcounter_staging..."
-configure_login "$SA_PASSWORD" "medcounter_staging" "medcounter_app" "MedCounter_Staging" "$APP_PW_SQL"
+echo "Configuring medcounter_app -> MedCounter_Staging..."
+configure_login "$SA_PASSWORD" "medcounter_app" "medcounter_staging" "MedCounter_Staging" "$APP_PW_SQL"
 
 if [[ "$UPDATE_ENV" == "true" ]]; then
-  update_env_sql_connection "$APPS_ROOT/medtax/.env" "medtax_staging" "MedTax_Staging" "$STAGING_DB_PASSWORD"
-  update_env_sql_connection "$APPS_ROOT/martflow/.env" "martflow_staging" "MartFlow_Staging" "$STAGING_DB_PASSWORD"
-  update_env_sql_connection "$APPS_ROOT/medcounter/.env" "medcounter_staging" "MedCounter_Staging" "$STAGING_DB_PASSWORD"
+  update_env_sql_connection "$APPS_ROOT/medtax/.env" "medtax_app" "MedTax_Staging" "$STAGING_DB_PASSWORD"
+  update_env_sql_connection "$APPS_ROOT/martflow/.env" "martflow_app" "MartFlow_Staging" "$STAGING_DB_PASSWORD"
+  update_env_sql_connection "$APPS_ROOT/medcounter/.env" "medcounter_app" "MedCounter_Staging" "$STAGING_DB_PASSWORD"
 fi
 
 echo ""
@@ -135,7 +135,7 @@ fi
 
 cat <<EOF
 
-Done. SQL logins: medtax_staging, martflow_staging, medcounter_staging
+Done. SQL logins: medtax_app, martflow_app, medcounter_app (databases: *_Staging)
 Password: (the STAGING_DB_PASSWORD you set)
 
 Redeploy so containers pick up .env:
