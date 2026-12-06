@@ -1,0 +1,38 @@
+name: Verify Backups
+
+on:
+  schedule:
+    - cron: "0 4 * * 0"
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: [self-hosted, staging]
+    steps:
+      - name: Checkout infrastructure
+        uses: actions/checkout@v4
+
+      - name: Find latest backup
+        id: latest
+        run: |
+          set -euo pipefail
+          LATEST=$(ls -t shared/backups/*.bak 2>/dev/null | head -1 || true)
+          if [[ -z "$LATEST" ]]; then
+            echo "No .bak files found under shared/backups"
+            exit 1
+          fi
+          echo "file=$LATEST" >> "$GITHUB_OUTPUT"
+
+      - name: Restore smoke test database
+        env:
+          MSSQL_SA_PASSWORD: ${{ secrets.MSSQL_SA_PASSWORD }}
+        run: |
+          set -euo pipefail
+          BASENAME=$(basename "${{ steps.latest.outputs.file }}")
+          DB_NAME=$(echo "$BASENAME" | cut -d_ -f1)
+          docker exec erp-sqlserver /opt/mssql-tools18/bin/sqlcmd \
+            -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C \
+            -Q "IF DB_ID('BackupVerify') IS NOT NULL DROP DATABASE BackupVerify;"
+          docker exec erp-sqlserver /opt/mssql-tools18/bin/sqlcmd \
+            -S localhost -U sa -P "$MSSQL_SA_PASSWORD" -C \
+            -Q "RESTORE DATABASE BackupVerify FROM DISK='/backups/${BASENAME}' WITH MOVE '${DB_NAME}' TO '/var/opt/mssql/data/BackupVerify.mdf', MOVE '${DB_NAME}_log' TO '/var/opt/mssql/data/BackupVerify_log.ldf', REPLACE;"

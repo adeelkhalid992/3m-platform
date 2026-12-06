@@ -1,0 +1,6 @@
+.env
+*.env.local
+# acme.json committed as empty {}; replace on server with chmod 600 after certs issue
+shared/backups/
+*.bak
+*.log

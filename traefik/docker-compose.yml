@@ -1,0 +1,35 @@
+services:
+  traefik:
+    image: traefik:v3.3
+    container_name: erp-traefik
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - ./traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./acme.json:/acme/acme.json
+    environment:
+      ACME_EMAIL: ${ACME_EMAIL}
+    networks:
+      - erp-proxy
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.traefik-dashboard.rule=Host(`traefik.${PRIMARY_DOMAIN}`)"
+      - "traefik.http.routers.traefik-dashboard.entrypoints=websecure"
+      - "traefik.http.routers.traefik-dashboard.tls.certresolver=letsencrypt"
+      - "traefik.http.routers.traefik-dashboard.service=api@internal"
+      - "traefik.http.routers.traefik-dashboard.middlewares=traefik-auth"
+      - "traefik.http.middlewares.traefik-auth.basicauth.users=${TRAEFIK_DASHBOARD_USERS:-}"
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+
+networks:
+  erp-proxy:
+    name: erp-proxy
+    driver: bridge
