@@ -4,18 +4,18 @@ Host under **`adeelkhalid992`** (rename/create in GitHub Settings — run locall
 
 | Repo | Purpose | Local workspace folder |
 |------|---------|------------------------|
-| `amlogics-platform` | Traefik, SQL, Redis, observability, runbooks | `3M-Platform/` |
+| `3m-platform` | Traefik, SQL, Redis, observability, runbooks | `3M-Platform/` |
 | [MedTax](https://github.com/adeelkhalid992/MedTax) | MedTax (clinic FBR) | `1-MedTax/` |
 | [MedCounter](https://github.com/adeelkhalid992/MedCounter) | MedCounter (pharmacy) | `3-MedCounter/` |
 | [MartFlow](https://github.com/adeelkhalid992/MartFlow) | MartFlow (retail POS) | `2-MartFlow/` |
 
 ## Remotes (local)
 
-Product folders already have `origin` pointing at the URLs above. First push: [PUSH_INSTRUCTIONS.md](PUSH_INSTRUCTIONS.md) (`main` vs GitHub `master` on MedCounter/MartFlow).
+Product folders already have `origin` pointing at the URLs above. See [PUSH_INSTRUCTIONS.md](PUSH_INSTRUCTIONS.md).
 
-## Still to create on GitHub
+## Branches
 
-- `amlogics-platform` for `3M-Platform/`
+Each repo uses **`main`** (default / production) and **`develop`** (staging).
 
 ## Branch protection
 
@@ -29,7 +29,7 @@ See [github-issues-migration.md](github-issues-migration.md).
 
 ```powershell
 cd "D:\Etc\4----- AM-Logics-Projects\Erp-Infrastructure-Main\3M-Platform"
-git remote add origin https://github.com/adeelkhalid992/amlogics-platform.git
+git remote add origin https://github.com/adeelkhalid992/3m-platform.git
 git push -u origin main
 ```
 

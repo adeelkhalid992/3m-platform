@@ -4,7 +4,7 @@
 
 - Contabo VPS L provisioned, `setup-vps.sh` executed
 - DNS records pointing to VPS
-- Four GitHub repos: `amlogics-platform`, `medtax`, `medcounter`, `martflow`
+- Four GitHub repos: `3m-platform`, `medtax`, `medcounter`, `martflow`
 - Self-hosted runner online (`install-github-runner.sh`)
 
 ## 1. Platform stacks

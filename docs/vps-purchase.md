@@ -20,4 +20,4 @@
 
 ## Production later
 
-When real users in Pakistan need low latency, provision **Vultr/Linode Mumbai** and reuse the same `amlogics-platform` compose + app deploy patterns.
+When real users in Pakistan need low latency, provision **Vultr/Linode Mumbai** and reuse the same `3m-platform` compose + app deploy patterns.

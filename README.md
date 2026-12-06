@@ -1,6 +1,6 @@
 # 3M-Platform (AM Logics shared VPS)
 
-Local folder **`3M-Platform`** — shared hosting for **MedTax**, **MedCounter**, and **MartFlow** (“three products” platform). GitHub remote: **`amlogics-platform`** (separate from any other platform repos you maintain).
+Local folder **`3M-Platform`** — shared hosting for **MedTax**, **MedCounter**, and **MartFlow** (“three products” platform). GitHub remote: **[`3m-platform`](https://github.com/adeelkhalid992/3m-platform)** (separate from any other platform repos you maintain).
 
 Shared hosting and operations on a single Contabo VPS (staging): Traefik, **one shared SQL Server** (`erp-sqlserver`), **one shared Redis** (`erp-redis` with per-product key prefixes), observability (Grafana stack), backups (Backblaze B2), and runbooks.
 
@@ -13,7 +13,7 @@ Each product has its **own GitHub repo and CI/CD**; this repo supplies platform 
 | MedTax (clinic/hospital FBR) | [MedTax](https://github.com/adeelkhalid992/MedTax) | `/opt/apps/medtax` |
 | MedCounter (pharmacy SaaS) | [MedCounter](https://github.com/adeelkhalid992/MedCounter) | `/opt/apps/medcounter` |
 | MartFlow (retail POS) | [MartFlow](https://github.com/adeelkhalid992/MartFlow) | `/opt/apps/martflow` |
-| Platform (this repo) | [amlogics-platform](https://github.com/adeelkhalid992/amlogics-platform) | `/opt/apps/infrastructure` |
+| Platform (this repo) | [3m-platform](https://github.com/adeelkhalid992/3m-platform) | `/opt/apps/infrastructure` |
 
 ## Repository layout (this repo)
 
@@ -35,7 +35,7 @@ All apps use `erp-redis:6379` on VPS. Set `Redis__InstanceName` per product: `Me
 
 ```bash
 sudo mkdir -p /opt/apps/infrastructure && sudo chown $USER:$USER /opt/apps/infrastructure
-git clone https://github.com/adeelkhalid992/amlogics-platform.git /opt/apps/infrastructure
+git clone https://github.com/adeelkhalid992/3m-platform.git /opt/apps/infrastructure
 
 bash /opt/apps/infrastructure/scripts/setup-vps.sh
 

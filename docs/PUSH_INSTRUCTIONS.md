@@ -4,45 +4,14 @@ Do not commit `.env` files or secrets. Run `git` **inside** each project folder.
 
 ## GitHub remotes (configured)
 
-| Local folder | `origin` URL | Default branch on GitHub |
-|--------------|------------|---------------------------|
-| `3-MedCounter/` | `https://github.com/adeelkhalid992/MedCounter.git` | `master` |
-| `2-MartFlow/` | `https://github.com/adeelkhalid992/MartFlow.git` | `master` |
-| `1-MedTax/` | `https://github.com/adeelkhalid992/MedTax.git` | (empty / new) |
-| `3M-Platform/` | add when `amlogics-platform` repo exists | — |
+| Local folder | `origin` URL | Default branch |
+|--------------|------------|----------------|
+| `3-MedCounter/` | `https://github.com/adeelkhalid992/MedCounter.git` | `main` |
+| `2-MartFlow/` | `https://github.com/adeelkhalid992/MartFlow.git` | `main` |
+| `1-MedTax/` | `https://github.com/adeelkhalid992/MedTax.git` | `main` |
+| `3M-Platform/` | `https://github.com/adeelkhalid992/3m-platform.git` | `main` |
 
-Verify: `git remote -v`
-
-## Branch naming
-
-GitHub **MedCounter** and **MartFlow** still use **`master`**. Local repos were initialized with **`main`**. Before the first push, pick one:
-
-**Option A — align local to GitHub (keep remote history)**
-
-```powershell
-cd 3-MedCounter   # or 2-MartFlow
-git checkout -b master
-git branch -d main
-# first commit, then:
-git push -u origin master
-```
-
-**Option B — keep `main` on GitHub (change default branch in repo Settings after push)**
-
-```powershell
-git push -u origin main
-# GitHub → Settings → Branches → set default to main
-```
-
-**Option C — replace remote with rebranded tree (destructive to old `master`)**
-
-Only if you intentionally discard old GitHub history:
-
-```powershell
-git push -u origin main --force   # or master
-```
-
-For **MedTax**, use `main` (or `master`) on an empty repo — no history conflict.
+All four repos use **`main`** for production/default and **`develop`** for staging. Verify: `git remote -v`
 
 ## 1. First commit (each product)
 
@@ -51,22 +20,22 @@ cd "D:\Etc\4----- AM-Logics-Projects\Erp-Infrastructure-Main\3-MedCounter"
 git add -A
 git status   # confirm no .env / secrets
 git commit -m "Rebrand to MedCounter and align VPS deploy layout"
-git push -u origin master   # or main per option above
+git push -u origin main
 ```
 
 Repeat for `2-MartFlow` and `1-MedTax`.
 
-## 2. amlogics-platform (`3M-Platform/`)
+## 2. 3m-platform (`3M-Platform/`)
 
 ```powershell
 cd "D:\Etc\4----- AM-Logics-Projects\Erp-Infrastructure-Main\3M-Platform"
-git remote add origin https://github.com/adeelkhalid992/amlogics-platform.git
+git remote add origin https://github.com/adeelkhalid992/3m-platform.git
 git add -A
 git commit -m "Initial 3M-Platform shared VPS stack"
 git push -u origin main
 ```
 
-Create the GitHub repo first if it does not exist: `gh repo create adeelkhalid992/amlogics-platform --public`
+Create the GitHub repo first if it does not exist: `gh repo create adeelkhalid992/3m-platform --public`
 
 ## After push
 

@@ -1,6 +1,6 @@
 # Workspace vs this repository
 
-This GitHub repository (`amlogics-platform`) contains **only** shared VPS infrastructure (Traefik, SQL, Redis, observability, platform scripts). The local clone folder is named **`3M-Platform`** (three-product platform).
+This GitHub repository (`3m-platform`) contains **only** shared VPS infrastructure (Traefik, SQL, Redis, observability, platform scripts). The local clone folder is named **`3M-Platform`** (three-product platform).
 
 Application code is **not** included. In the AM Logics local workspace, products sit in sibling folders:
 
