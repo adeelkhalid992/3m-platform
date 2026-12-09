@@ -50,6 +50,8 @@ cd /opt/apps/infrastructure/observability && docker compose up -d
 
 Clone product repos under `/opt/apps/` — see [docs/first-deploy.md](docs/first-deploy.md).
 
+Licensing / operator hostnames (MartFlow portal, MedCounter platform): [docs/licensing-staging-deploy.md](docs/licensing-staging-deploy.md).
+
 ## DNS (staging)
 
 See [docs/dns-config.md](docs/dns-config.md).
