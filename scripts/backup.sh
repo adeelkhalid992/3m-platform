@@ -4,6 +4,14 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BACKUP_DIR="${ROOT_DIR}/shared/backups"
 mkdir -p "$BACKUP_DIR"
+# erp-sqlserver runs as UID 10001 (mssql); host volume must be writable by that user
+if [[ "$(stat -c '%u' "$BACKUP_DIR" 2>/dev/null)" != "10001" ]]; then
+  if [[ "${EUID:-}" -eq 0 ]]; then
+    chown 10001:10001 "$BACKUP_DIR"
+  else
+    echo "Run once: sudo chown 10001:10001 $BACKUP_DIR  (SQL Server backup write access)" >&2
+  fi
+fi
 
 : "${MSSQL_SA_PASSWORD:?Set MSSQL_SA_PASSWORD}"
 

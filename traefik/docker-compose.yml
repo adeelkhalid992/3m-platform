@@ -1,6 +1,6 @@
 services:
   traefik:
-    image: traefik:v3.3
+    image: traefik:v3.6.12
     container_name: erp-traefik
     restart: unless-stopped
     security_opt:
@@ -13,7 +13,8 @@ services:
       - ./traefik.yml:/etc/traefik/traefik.yml:ro
       - ./acme.json:/acme/acme.json
     environment:
-      ACME_EMAIL: ${ACME_EMAIL}
+      # Traefik does NOT expand ${ACME_EMAIL} inside traefik.yml; pass via supported env var.
+      TRAEFIK_CERTIFICATESRESOLVERS_LETSENCRYPT_ACME_EMAIL: ${ACME_EMAIL}
     networks:
       - erp-proxy
     labels:
@@ -31,5 +32,5 @@ services:
 
 networks:
   erp-proxy:
+    external: true
     name: erp-proxy
-    driver: bridge
