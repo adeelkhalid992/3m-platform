@@ -12,7 +12,11 @@
 ```bash
 cd /opt/apps/infrastructure/traefik && cp .env.example .env && nano .env
 touch acme.json && chmod 600 acme.json
+# TRAEFIK_DASHBOARD_USERS= must be blank or htpasswd — never a comment line.
+bash /opt/apps/infrastructure/scripts/validate-staging-env.sh
 docker compose up -d
+# Optional dashboard basic auth:
+# docker compose -f docker-compose.yml -f docker-compose.auth.yml up -d --force-recreate traefik
 
 cd /opt/apps/infrastructure/shared && cp .env.example .env && nano .env
 mkdir -p backups
