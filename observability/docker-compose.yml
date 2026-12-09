@@ -54,9 +54,10 @@ services:
     container_name: erp-tempo
     restart: unless-stopped
     command: ["-config.file=/etc/tempo.yml"]
+    user: "10001:10001"
     volumes:
       - ./tempo.yml:/etc/tempo.yml:ro
-      - tempo_data:/tempo
+      - tempo_data:/var/tempo
     networks:
       - erp-internal
     deploy:
@@ -71,7 +72,7 @@ services:
     environment:
       GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-changeme}
-      GF_SERVER_ROOT_URL: https://grafana.${PRIMARY_DOMAIN}
+      GF_SERVER_ROOT_URL: https://${GRAFANA_DOMAIN}
     volumes:
       - grafana_data:/var/lib/grafana
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
@@ -80,7 +81,7 @@ services:
       - erp-internal
     labels:
       - "traefik.enable=true"
-      - "traefik.http.routers.grafana.rule=Host(`grafana.${PRIMARY_DOMAIN}`)"
+      - "traefik.http.routers.grafana.rule=Host(`${GRAFANA_DOMAIN}`)"
       - "traefik.http.routers.grafana.entrypoints=websecure"
       - "traefik.http.routers.grafana.tls.certresolver=letsencrypt"
       - "traefik.http.services.grafana.loadbalancer.server.port=3000"

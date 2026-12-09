@@ -4,11 +4,11 @@ Point these **A records** to your Contabo VPS public IP:
 
 | Host | Product |
 |------|---------|
-| `martflow.yourdomain.com` | MartFlow web + API |
-| `medcounter.yourdomain.com` | MedCounter tenant app + API |
-| `medtax.yourdomain.com` | MedTax web + API |
-| `grafana.yourdomain.com` | Observability dashboards |
-| `traefik.yourdomain.com` | Traefik dashboard (optional, basic auth) |
+| `martflow-staging.yourdomain.com` | MartFlow — set `MARTFLOW_DOMAIN` in app `.env` |
+| `medcounter-staging.yourdomain.com` | MedCounter — set `MEDCOUNTER_DOMAIN` |
+| `medtax-staging.yourdomain.com` | MedTax — set `MEDTAX_DOMAIN` |
+| `grafana3m-staging.yourdomain.com` | Grafana — `GRAFANA_DOMAIN` in observability `.env` |
+| `traefik3m-staging.yourdomain.com` | Traefik — `TRAEFIK_DASHBOARD_DOMAIN` in traefik `.env` |
 
 Optional: `files.yourdomain.com` — Cloudflare R2 custom domain.
 
