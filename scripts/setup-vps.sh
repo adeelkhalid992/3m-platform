@@ -45,4 +45,7 @@ CRON
 
 chmod 644 /etc/cron.d/erp-backups
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+chmod +x "${SCRIPT_DIR}"/*.sh 2>/dev/null || true
+
 echo "VPS bootstrap complete. Configure .env files and start compose stacks."

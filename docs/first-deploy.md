@@ -16,6 +16,7 @@ docker compose up -d
 
 cd /opt/apps/infrastructure/shared && cp .env.example .env && nano .env
 mkdir -p backups
+sudo chown 10001:10001 backups
 docker compose up -d
 
 docker exec -it erp-sqlserver /opt/mssql-tools18/bin/sqlcmd \
