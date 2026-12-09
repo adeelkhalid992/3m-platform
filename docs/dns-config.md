@@ -4,9 +4,12 @@ Point these **A records** to your Contabo VPS public IP:
 
 | Host | Product |
 |------|---------|
-| `martflow-staging.yourdomain.com` | MartFlow — set `MARTFLOW_DOMAIN` in app `.env` |
-| `medcounter-staging.yourdomain.com` | MedCounter — set `MEDCOUNTER_DOMAIN` |
-| `medtax-staging.yourdomain.com` | MedTax — set `MEDTAX_DOMAIN` |
+| `martflow-staging.yourdomain.com` | MartFlow counter — `MARTFLOW_DOMAIN` |
+| `martflow-licensing-staging.yourdomain.com` | MartFlow licensing portal — `MARTFLOW_LICENSING_DOMAIN` |
+| `medcounter-staging.yourdomain.com` | MedCounter tenant (POS/admin) — `MEDCOUNTER_DOMAIN` |
+| `medcounter-platform-staging.yourdomain.com` | MedCounter operator portal — `MEDCOUNTER_PLATFORM_DOMAIN` |
+| `medtax-staging.yourdomain.com` | MedTax clinic app — `MEDTAX_DOMAIN` |
+| `medtax-licensing-staging.yourdomain.com` | *(planned)* MedTax operator — not deployed yet |
 | `grafana3m-staging.yourdomain.com` | Grafana — `GRAFANA_DOMAIN` in observability `.env` |
 | `traefik3m-staging.yourdomain.com` | Traefik — `TRAEFIK_DASHBOARD_DOMAIN` in traefik `.env` |
 
@@ -17,4 +20,6 @@ dig +short medcounter.yourdomain.com
 curl -I https://medcounter.yourdomain.com
 ```
 
-GitHub Actions variables: `MARTFLOW_DOMAIN`, `MEDCOUNTER_DOMAIN`, `MEDTAX_DOMAIN`.
+GitHub Actions variables: `MARTFLOW_DOMAIN`, `MARTFLOW_LICENSING_DOMAIN`, `MEDCOUNTER_DOMAIN`, `MEDCOUNTER_PLATFORM_DOMAIN`, `MEDTAX_DOMAIN`.
+
+Licensing/operator deploy: [licensing-staging-deploy.md](licensing-staging-deploy.md).

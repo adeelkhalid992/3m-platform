@@ -97,6 +97,28 @@ update_env_sql_connection() {
   echo "Updated $env_file"
 }
 
+update_env_licensing_sql_connection() {
+  local env_file="$1" login="$2" db_name="$3" app_pw="$4"
+  [[ -f "$env_file" ]] || return 0
+  local new_line
+  new_line="LICENSING_SQL_CONNECTION=\"Server=erp-sqlserver,1433;Database=${db_name};User Id=${login};Password=${app_pw};TrustServerCertificate=True;Encrypt=True\""
+  if grep -q '^LICENSING_SQL_CONNECTION=' "$env_file"; then
+    local tmp
+    tmp="$(mktemp)"
+    while IFS= read -r line || [[ -n "$line" ]]; do
+      if [[ "$line" =~ ^LICENSING_SQL_CONNECTION= ]]; then
+        echo "$new_line"
+      else
+        echo "$line"
+      fi
+    done < "$env_file" >"$tmp"
+    mv "$tmp" "$env_file"
+  else
+    echo "$new_line" >> "$env_file"
+  fi
+  echo "Updated LICENSING_SQL_CONNECTION in $env_file"
+}
+
 SA_PASSWORD="$(read_sa_password)"
 APP_PW_SQL="$(sql_escape "$STAGING_DB_PASSWORD")"
 
@@ -116,12 +138,22 @@ configure_login "$SA_PASSWORD" "medtax_app" "medtax_staging" "MedTax_Staging" "$
 echo "Configuring martflow_app -> MartFlow_Staging..."
 configure_login "$SA_PASSWORD" "martflow_app" "martflow_staging" "MartFlow_Staging" "$APP_PW_SQL"
 
+if sqlcmd_sa "$SA_PASSWORD" -Q "SET NOCOUNT ON; IF DB_ID(N'MartFlow_LicensingPortal_Staging') IS NOT NULL SELECT 1" -h -1 2>/dev/null | grep -q '^1'; then
+  echo "Configuring martflow_app -> MartFlow_LicensingPortal_Staging..."
+  configure_login "$SA_PASSWORD" "martflow_app" "martflow_app" "MartFlow_LicensingPortal_Staging" "$APP_PW_SQL"
+else
+  echo "Skip MartFlow_LicensingPortal_Staging (run shared/init/03-licensing-databases.sql first)."
+fi
+
 echo "Configuring medcounter_app -> MedCounter_Staging..."
 configure_login "$SA_PASSWORD" "medcounter_app" "medcounter_staging" "MedCounter_Staging" "$APP_PW_SQL"
 
 if [[ "$UPDATE_ENV" == "true" ]]; then
   update_env_sql_connection "$APPS_ROOT/medtax/.env" "medtax_app" "MedTax_Staging" "$STAGING_DB_PASSWORD"
   update_env_sql_connection "$APPS_ROOT/martflow/.env" "martflow_app" "MartFlow_Staging" "$STAGING_DB_PASSWORD"
+  if sqlcmd_sa "$SA_PASSWORD" -Q "SET NOCOUNT ON; IF DB_ID(N'MartFlow_LicensingPortal_Staging') IS NOT NULL SELECT 1" -h -1 2>/dev/null | grep -q '^1'; then
+    update_env_licensing_sql_connection "$APPS_ROOT/martflow/.env" "martflow_app" "MartFlow_LicensingPortal_Staging" "$STAGING_DB_PASSWORD"
+  fi
   update_env_sql_connection "$APPS_ROOT/medcounter/.env" "medcounter_app" "MedCounter_Staging" "$STAGING_DB_PASSWORD"
 fi
 
@@ -142,4 +174,7 @@ Redeploy so containers pick up .env:
   cd $APPS_ROOT/medtax && bash deploy/deploy.sh staging
   cd $APPS_ROOT/martflow && bash deploy/deploy.sh staging
   cd $APPS_ROOT/medcounter && bash deploy/deploy.sh staging
+
+MartFlow licensing portal (after 03-licensing-databases.sql + DNS):
+  cd $APPS_ROOT/martflow && bash deploy/deploy-licensing.sh staging
 EOF

@@ -12,7 +12,11 @@
 ```bash
 cd /opt/apps/infrastructure/traefik && cp .env.example .env && nano .env
 touch acme.json && chmod 600 acme.json
+# TRAEFIK_DASHBOARD_USERS= must be blank or htpasswd — never a comment line.
+bash /opt/apps/infrastructure/scripts/validate-staging-env.sh
 docker compose up -d
+# Optional dashboard basic auth:
+# docker compose -f docker-compose.yml -f docker-compose.auth.yml up -d --force-recreate traefik
 
 cd /opt/apps/infrastructure/shared && cp .env.example .env && nano .env
 mkdir -p backups
@@ -55,16 +59,28 @@ cd /opt/apps/medcounter && ./deploy/deploy.sh staging
 cd /opt/apps/medtax && ./deploy/deploy.sh staging
 ```
 
-## 5. Verify
+## 5. Licensing & operator apps (optional)
+
+Per-product **subscription / operator** UIs are separate from counter/clinic apps. See [licensing-staging-deploy.md](licensing-staging-deploy.md).
+
+```bash
+# SQL: shared/init/03-licensing-databases.sql on erp-sqlserver
+cd /opt/apps/martflow && ./deploy/deploy-licensing.sh staging
+# MedCounter platform ships with ./deploy/deploy.sh when MEDCOUNTER_PLATFORM_DOMAIN is set
+```
+
+## 6. Verify
 
 | URL | Check |
 |-----|-------|
 | `https://martflow.yourdomain.com/health` | 200 |
+| `https://martflow-licensing.yourdomain.com/health` | licensing portal OK |
 | `https://medcounter.yourdomain.com/health` | 200 |
+| `https://medcounter-platform.yourdomain.com/` | platform login |
 | `https://medtax.yourdomain.com/health` | 200 |
 | `https://grafana.yourdomain.com` | Login |
 
-## 6. Backup test
+## 7. Backup test
 
 Per-product wrappers (use after `chmod +x` on first deploy):
 

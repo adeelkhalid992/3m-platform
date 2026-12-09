@@ -1,0 +1,7 @@
+# Optional: docker compose -f docker-compose.yml -f docker-compose.auth.yml up -d
+# Requires TRAEFIK_DASHBOARD_USERS=htpasswd line in .env (htpasswd -nb admin 'password')
+services:
+  traefik:
+    labels:
+      - "traefik.http.routers.traefik-dashboard.middlewares=traefik-auth"
+      - "traefik.http.middlewares.traefik-auth.basicauth.users=${TRAEFIK_DASHBOARD_USERS}"
