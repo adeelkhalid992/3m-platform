@@ -20,6 +20,16 @@ dig +short medcounter.yourdomain.com
 curl -I https://medcounter.yourdomain.com
 ```
 
-GitHub Actions variables: `MARTFLOW_DOMAIN`, `MARTFLOW_LICENSING_DOMAIN`, `MEDCOUNTER_DOMAIN`, `MEDCOUNTER_PLATFORM_DOMAIN`, `MEDTAX_DOMAIN`.
+GitHub **Environment `staging`** variables (per product repo) must use **staging** DNS names, not production:
+
+| Variable | Staging (amlogics.com) | Production (future) |
+|----------|------------------------|---------------------|
+| `MARTFLOW_DOMAIN` | `martflow-staging.amlogics.com` | `martflow.amlogics.com` |
+| `MARTFLOW_LICENSING_DOMAIN` | `martflow-licensing-staging.amlogics.com` | `martflow-licensing.amlogics.com` |
+| `MEDCOUNTER_DOMAIN` | `medcounter-staging.amlogics.com` | `medcounter.amlogics.com` |
+| `MEDCOUNTER_PLATFORM_DOMAIN` | `medcounter-platform-staging.amlogics.com` | `medcounter-platform.amlogics.com` |
+| `MEDTAX_DOMAIN` | `medtax-staging.amlogics.com` | `medtax.amlogics.com` |
+
+VPS `/opt/apps/{product}/.env` should use the same hostnames. `validate-staging-env.sh` warns on production hosts.
 
 Licensing/operator deploy: [licensing-staging-deploy.md](licensing-staging-deploy.md).

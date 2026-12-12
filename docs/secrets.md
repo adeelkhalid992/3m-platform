@@ -33,11 +33,17 @@
 
 ## GitHub Variables (per product repo)
 
-| Variable | Example |
-|----------|---------|
-| `MEDTAX_DOMAIN` | `medtax.yourdomain.com` |
-| `MEDCOUNTER_DOMAIN` | `medcounter.yourdomain.com` |
-| `MARTFLOW_DOMAIN` | `martflow.yourdomain.com` |
+Set on **Environment `staging`** (not bare production hostnames). Examples for amlogics.com:
+
+| Variable | Staging value |
+|----------|----------------|
+| `MARTFLOW_DOMAIN` | `martflow-staging.amlogics.com` |
+| `MARTFLOW_LICENSING_DOMAIN` | `martflow-licensing-staging.amlogics.com` |
+| `MEDCOUNTER_DOMAIN` | `medcounter-staging.amlogics.com` |
+| `MEDCOUNTER_PLATFORM_DOMAIN` | `medcounter-platform-staging.amlogics.com` |
+| `MEDTAX_DOMAIN` | `medtax-staging.amlogics.com` |
+
+Production cutover uses Environment `production` with non-`-staging` hosts when those stacks exist.
 
 ## Rotation
 
