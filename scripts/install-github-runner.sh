@@ -10,6 +10,7 @@ set -euo pipefail
 : "${RUNNER_URL:?Set RUNNER_URL}"
 : "${RUNNER_TOKEN:?Set RUNNER_TOKEN (short-lived registration token)}"
 : "${RUNNER_NAME:=contabo-erp-staging}"
+RUNNER_LABELS="${RUNNER_LABELS:-self-hosted,linux,staging}"
 
 RUNNER_USER="${RUNNER_USER:-$USER}"
 RUNNER_DIR="/opt/actions-runner"
@@ -26,7 +27,7 @@ if [[ ! -f ./config.sh ]]; then
   rm actions-runner.tar.gz
 fi
 
-./config.sh --url "$RUNNER_URL" --token "$RUNNER_TOKEN" --name "$RUNNER_NAME" --labels self-hosted,linux,staging --unattended --replace
+./config.sh --url "$RUNNER_URL" --token "$RUNNER_TOKEN" --name "$RUNNER_NAME" --labels "$RUNNER_LABELS" --unattended --replace
 
 sudo ./svc.sh install "$RUNNER_USER"
 sudo ./svc.sh start
