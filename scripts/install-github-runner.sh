@@ -19,8 +19,29 @@ sudo mkdir -p "$RUNNER_DIR"
 sudo chown "$RUNNER_USER:$RUNNER_USER" "$RUNNER_DIR"
 cd "$RUNNER_DIR"
 
-if [[ ! -f ./config.sh ]]; then
-  RUNNER_VERSION="2.322.0"
+version_lt() {
+  # Usage: version_lt 2.1.0 2.2.0  (returns 0 when first < second)
+  local a="${1:?}" b="${2:?}"
+  [[ "$(printf '%s\n%s\n' "$a" "$b" | sort -V | head -n 1)" != "$b" ]]
+}
+
+MIN_VERSION="2.329.0"
+RUNNER_VERSION="${RUNNER_VERSION:-2.338.2}"
+
+current_version=""
+if [[ -x ./bin/Runner.Listener ]]; then
+  current_version="$(./bin/Runner.Listener --version 2>/dev/null | tr -d '\r' | head -n 1 || true)"
+fi
+
+if [[ -z "$current_version" || -z "${current_version// /}" || "$(version_lt "$current_version" "$MIN_VERSION" && echo yes || echo no)" == "yes" ]]; then
+  # Existing runner too old (or missing). Replace in-place.
+  if [[ -f ./svc.sh ]]; then
+    sudo ./svc.sh stop 2>/dev/null || true
+    sudo ./svc.sh uninstall 2>/dev/null || true
+  fi
+  sudo rm -rf "$RUNNER_DIR"/*
+  sudo chown "$RUNNER_USER:$RUNNER_USER" "$RUNNER_DIR"
+  cd "$RUNNER_DIR"
   curl -fsSL -o actions-runner.tar.gz \
     "https://github.com/actions/runner/releases/download/v${RUNNER_VERSION}/actions-runner-linux-x64-${RUNNER_VERSION}.tar.gz"
   tar xzf actions-runner.tar.gz
