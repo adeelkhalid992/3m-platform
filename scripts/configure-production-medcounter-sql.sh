@@ -4,6 +4,8 @@
 #   export PRODUCTION_DB_PASSWORD='your-strong-app-password'
 #   bash /opt/apps/infrastructure/scripts/configure-production-medcounter-sql.sh
 set -euo pipefail
+# Interactive shells expand `!` inside double quotes; SA passwords often end with `!`.
+set +H 2>/dev/null || true
 
 SQLSERVER_CONTAINER="${SQLSERVER_CONTAINER:-erp-sqlserver}"
 APPS_ROOT="${APPS_ROOT:-/opt/apps}"
